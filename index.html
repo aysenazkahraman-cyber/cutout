@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CUTOUT brand site</title>
+<meta name="claude:search" content="Interactive brand showcase site for CUTOUT, pop art home decor cut from translucent yellow, green and pink sheets: standing flowers, a candelabra, layered wall flowers and splash coasters. Visitors turn the 3D pieces, pull them apart, cut their own shape, mix flower colours, light candles, hang flowers, move coasters and open the packaging.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Unbounded:wght@600;900&display=swap">
+<style>
+:root{--ink:#12261a;--y:#f2df00;--g:#2f8f45;--p:#fbdcd3;--w:#fff;--t:Unbounded,"Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;color-scheme:light;background:var(--w);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h2{font:900 clamp(29px,4.6vw,48px)/1.08 var(--t);margin:0 0 16px;text-wrap:balance}p{margin:0 0 16px;max-width:60ch}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+button{font:700 16px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--w);border:2.5px solid var(--ink);border-radius:999px;min-height:46px;padding:8px 18px;cursor:pointer}
+button.on,button:active{background:var(--ink);color:var(--w)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.row>b{width:62px}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.box{border:2.5px solid var(--ink);background:#fff;height:clamp(360px,50vw,590px)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}label{font-weight:700;display:block}
+.sw{width:46px;height:46px;padding:0;min-height:0}.sw,.sw:active,.sw.on{background:var(--c)}.sw.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--y);border-bottom:2.5px solid var(--ink);display:flex;align-items:center;gap:20px;height:56px;padding-left:max(5vw,18px)}
+header>a{font:900 19px var(--t);color:var(--ink);text-decoration:none;flex:none}
+nav{display:flex;overflow-x:auto;margin-left:auto;padding-right:max(5vw - 12px,8px);scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:12px}nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+#home{position:relative;min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);display:flex;align-items:flex-end;padding:0 max(5vw,18px) clamp(20px,4vw,48px);overflow:hidden}
+#home canvas{position:absolute;inset:0;height:100%}
+#home .t{position:relative;max-width:520px;pointer-events:none}#home .t button{pointer-events:auto}#home .row{margin:0}
+h1{margin:0 0 12px;font:900 clamp(50px,8.6vw,112px)/.95 var(--t);letter-spacing:-.045em;display:flex;pointer-events:auto;width:max-content}
+h1 i{font-style:normal;position:relative;color:#f0b9aa;cursor:pointer}
+h1 i::after{content:attr(data-l);position:absolute;left:0;top:0;color:var(--c,var(--ink));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+h1 i.up::after{transform:translate(.07em,-.13em) rotate(7deg)}
+@media(hover:hover){h1 i:hover::after{transform:translate(.07em,-.13em) rotate(7deg)}}
+#home h2{font:600 clamp(18px,2vw,23px)/1.25 var(--t);margin-bottom:8px}#home p{max-width:42ch}
+</style>
+<header><a href="#home">CUTOUT</a><nav aria-label="Sections"><a href="#concept">Concept</a><a href="#cut">You cut</a><a href="#flower">Flower</a><a href="#candelabra">Candelabra</a><a href="#wall">Wall</a><a href="#table">Table</a><a href="#packaging">Packaging</a></nav></header>
+<section id="home"><canvas id="c0" role="img" aria-label="3D scene with two standing flowers, a candelabra and coasters in translucent yellow, green and pink"></canvas>
+<div class="t"><h1 aria-label="CUTOUT" id="wm"></h1><h2>Home objects cut from flat sheets</h2>
+<p>Flowers, a candelabra and coasters in translucent yellow, green and pink. Drag to walk around them.</p>
+<div class="row"><button id="ex" aria-pressed="false">Pull apart</button><button id="spin">Turn around</button><button id="mix">Shuffle colours</button></div></div></section>
+
+<style>
+#concept{background:var(--y)}
+.st{display:grid;border-top:2.5px solid var(--ink)}
+.st button{all:unset;cursor:pointer;padding:13px 0;border-bottom:2.5px solid var(--ink);display:block;transition:padding .2s}.st button:focus-visible{outline:3px solid var(--ink)}
+.st span{display:block;max-width:52ch}.st b{font:600 18px/1.3 var(--t);display:block}.st button.on{background:#fff;padding-inline:14px}
+</style>
+<section id="concept" class="band"><div class="in two"><div><h2>Every object starts as a flat sheet</h2>
+<p>The brand is named after what it does: cut a shape out of a surface. Tap a step, or move the cut along yourself.</p><div class="st" id="steps"></div></div>
+<div><div class="row"><button id="k0" class="on">Standing flower</button><button id="k1">Candelabra</button></div><canvas class="box" id="c1" role="img" aria-label="Parts being cut from one sheet and slotted together"></canvas>
+<label for="ph" style="margin-top:10px">Move the cut along</label><input type="range" id="ph" min="0" max="100" value="60"></div></div></section>
+
+<style>#cut{background:var(--p)}#c2{touch-action:none;cursor:crosshair}#msg{font-weight:700;min-height:1.6em}</style>
+<section id="cut" class="band"><div class="in two"><div><h2>Now you cut</h2>
+<p>Draw a closed shape on the sheet with your finger or mouse. When you let go, the piece comes out and its gap stays in the sheet. Stack up to six layers and watch the colours mix where they overlap.</p>
+<div class="row"><button id="more" disabled>Add a layer</button><button id="auto">Cut one for me</button><button id="undo" disabled>Undo</button><button id="clr" disabled>Start over</button></div><p id="msg" role="status"></p></div>
+<canvas class="box" id="c2" role="img" aria-label="Cutting sheet to draw a shape on"></canvas></div></section>
+
+<section id="flower" class="band"><div class="in two"><div><h2>Standing flower</h2>
+<p>A head, a wavy stem and two vase silhouettes that cross to make the base. The pieces slot into each other, so every part can be a different colour.</p>
+<div class="row"><b>Head</b><button id="h6">Six petals</button><button id="h4">Four petals</button></div>
+<div class="row" id="f0"><b>Petals</b></div><div class="row" id="f1"><b>Stem</b></div><div class="row" id="f2"><b>Base</b></div>
+<label for="fx">Pull apart</label><input type="range" id="fx" min="0" max="100" value="0"></div>
+<canvas class="box" id="c3" role="img" aria-label="3D standing flower with changeable colours"></canvas></div></section>
+
+<style>#candelabra{background:var(--ink);color:#fff}#candelabra input{accent-color:var(--y)}#lit.on{background:var(--y);color:var(--ink)}#candelabra .sw.on{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #fff}</style>
+<section id="candelabra" class="band"><div class="in two"><canvas class="box" id="c4" role="img" aria-label="3D candelabra made of two crossing panels"></canvas>
+<div><h2>Candelabra</h2><p>The outline of a classic candelabra, reduced to flat panels. Two of them cross in the middle. Each arm that rises into a cup has a twin that turns upside down and becomes a foot.</p>
+<div class="row" id="cc"></div><div class="row"><button id="lit" aria-pressed="false">Light the candles</button></div>
+<label for="cx">Pull apart</label><input type="range" id="cx" min="0" max="100" value="0"></div></div></section>
+
+<style>
+#wall{padding-bottom:0;padding-inline:0}#wall .in{padding-inline:max(5vw,18px)}
+.pick{width:78px;height:78px;padding:5px;border-radius:14px}.pick svg{width:100%;height:100%;display:block}.pick.on{background:var(--y)}
+#room{position:relative;height:clamp(460px,58vw,680px);background:#fdeee9;overflow:hidden;border-block:2.5px solid var(--ink)}
+#room>svg{position:absolute;left:50%;bottom:0;width:max(100%,760px);height:auto;transform:translateX(-50%);pointer-events:none}
+#room>button{all:unset;position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);touch-action:none;cursor:grab}
+#room>button svg{width:100%;height:100%;overflow:visible;display:block}#room path,.pick path{mix-blend-mode:multiply}#room>svg path{mix-blend-mode:normal}
+#room>button.on{outline:2.5px dashed var(--ink);outline-offset:4px;border-radius:50%}
+</style>
+<section id="wall" class="band"><div class="in"><h2>Wall flower</h2><p>Petals, gaps and centres in three colours stack into a single wall accessory. Pick a flower and tap the wall to hang it. Then drag it, resize it or rotate it.</p>
+<div class="row" id="kinds"></div><div class="row"><button id="wc">Change colour</button><button id="wp">Bigger</button><button id="wm2">Smaller</button><button id="wr">Rotate</button><button id="wd">Remove</button></div></div>
+<div id="room"><svg viewBox="0 0 1200 300" aria-hidden="true"><path d="M0 228h1200v72H0z" fill="#5b4334"/><path d="M0 220h1200v9H0z" fill="#fff"/>
+<path d="M330 120q0-46 46-46h448q46 0 46 46v110H330z" fill="#2f5b40"/><path d="M600 80v92" stroke="#1f4230" stroke-width="5"/><path d="M292 168q0-34 35-34t35 34v14h476v-14q0-34 35-34t35 34v84q0 14-14 14H306q-14 0-14-14z" fill="#1f4230"/><path d="M376 160h206q16 0 16 16v14q0 16-16 16H376q-16 0-16-16v-14q0-16 16-16zM618 160h206q16 0 16 16v14q0 16-16 16H618q-16 0-16-16v-14q0-16 16-16z" fill="#3b7050"/><path d="M322 266h20l-5 24h-10zM858 266h20l-5 24h-10z" fill="#2b1d14"/><path d="M392 108l70-12 13 70-71 13z" fill="#f2df00"/><path d="M738 104l70 10-10 70-71-10z" fill="#f9c6b9"/></svg></div></section>
+
+<style>#table{background:var(--g);color:#fff}#c5{height:clamp(360px,50vw,580px)}#table h2{color:#fff}</style>
+<section id="table" class="band" style="background:#1f6b35"><div class="in two"><div><h2>Splash coaster</h2>
+<p>It looks like water spilled on the table. Stacked, the coasters are a set; in use, a single coaster in a single colour goes under the glass.</p>
+<p>Pick a colour from the set and it slides under the glass. Put it back and see the ring the glass leaves on the table.</p>
+<div class="row" id="chips"></div><button id="back">Put it back</button></div><canvas id="c5" role="img" aria-label="Stacked coaster set and a glass"></canvas></div></section>
+
+<style>#packaging{background:var(--y)}#pk{position:relative;height:clamp(380px,52vw,600px)}#pk>*{position:absolute;inset:0;width:100%;height:100%}#pk [hidden]{display:none}</style>
+<section id="packaging" class="band"><div class="in two"><div id="pk"><canvas id="c6" role="img" aria-label="Product box with a flower-shaped cutout in the lid"></canvas><svg id="bag" viewBox="0 0 400 420" role="img" aria-label="Drawstring pouch for the coaster set" hidden></svg></div>
+<div><h2>The packaging is cut too</h2><div class="row"><button id="bx" class="on">Flower box</button><button id="bg">Coaster pouch</button></div><p id="pt"></p>
+<label for="op">Open</label><input type="range" id="op" min="0" max="100" value="55"><p style="font-size:15px">Packaging shown as a design proposal.</p></div></div></section>
+
+<style>
+footer{background:var(--ink);color:#fff;padding:clamp(40px,6vw,72px) max(5vw,18px)}footer b{font:900 clamp(44px,12vw,150px)/1 var(--t);letter-spacing:-.045em;display:block;margin-bottom:18px;color:var(--y)}footer p{margin:0}
+</style>
+<footer><b>CUTOUT</b><p>Ayşenaz Kahraman<br>IDE313_Color in Industrial Design, 2027</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),INK='#12261a',Y='#f3e02a',G='#63b257',P='#fcdcd3',W='#ffffff',T2=Math.PI*2,H=Math.PI/2;
+const EDGE={[Y]:'#c7a600',[G]:'#1d6b34',[P]:'#f2a393'},COLS=[['Yellow',Y],['Green',G],['Pink',P]];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ea=t=>{t=cl(t);return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
+const dark=(c,k=.7)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+/* ---- shapes, traced from the product photos ---- */
+const sm=(p,n=2)=>{for(;n--;)p=p.flatMap((a,i)=>{const b=p[(i+1)%p.length];return[[a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]]});return p};
+const img=(s,x0,y0,kx=1,ky=1)=>s.trim().split(/\s+/).map(q=>{const[x,y]=q.split(',');return[(x-x0)*kx,(y0-y)*ky]});
+const turn=(p,a)=>p.map(([x,y])=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]),scl=(p,k)=>p.map(a=>[a[0]*k,a[1]*k]);
+const disc=(r,n=56)=>Array.from({length:n},(_,i)=>[r*Math.cos(i/n*T2),r*Math.sin(i/n*T2)]);
+const HEAD6=sm(img('368,390 368,390 340,330 312,260 303,200 325,168 370,160 430,185 490,240 540,305 570,360 580,383 580,383 610,345 660,290 720,258 770,250 805,268 817,305 805,360 775,410 752,440 752,440 790,465 818,500 825,528 805,560 770,585 736,598 736,598 760,650 768,710 755,755 725,771 690,762 645,730 610,690 575,625 575,625 530,680 470,735 410,765 350,776 310,765 290,725 297,670 325,615 363,570 363,570 310,540 265,508 243,475 250,440 290,412',570,470));
+const HEAD4=sm(img('491,465 491,465 455,410 438,340 445,285 475,250 520,243 570,262 610,300 630,325 630,325 665,300 710,287 755,300 782,340 782,390 765,440 731,492 731,492 752,530 762,580 755,630 730,665 695,678 655,665 620,640 610,628 610,628 570,660 520,678 475,665 440,625 428,575 440,520 465,485',610,473));
+const STEM=sm(img('587,560 587,560 587,710 605,790 635,852 610,890 570,915 558,960 570,1020 592,1090 597,1215 597,1215 637,1215 637,1215 636,1090 610,1010 593,970 615,935 660,905 675,860 660,800 635,725 636,560 636,560',614,1215));
+const sym=h=>sm([...h,...h.map(a=>[-a[0],a[1]]).reverse()]);
+const VASE=sym([[186,0],[186,0],[206,26],[186,58],[128,98],[136,142],[126,168],[78,192],[42,214],[40,310],[40,322],[26,326]]);
+const SPLASH=sm(img('522,855 522,855 580,880 625,893 655,885 668,850 700,848 745,868 785,862 812,828 850,830 862,865 868,905 905,915 940,912 975,940 972,990 985,1030 1030,1050 1095,1070 1110,1088 1095,1103 1035,1115 995,1135 992,1165 1020,1205 1020,1232 985,1240 930,1240 912,1265 908,1340 905,1380 885,1383 850,1345 815,1300 775,1280 745,1292 715,1318 685,1315 660,1280 650,1230 625,1208 570,1215 510,1220 478,1205 475,1175 500,1140 535,1105 538,1075 515,1045 485,1025 487,1000 520,985 560,970 568,945 540,900',775,1090,.33,.37));
+/* four-fold shapes: half petal, mirrored and turned */
+const four=(h,a,join)=>{const one=[...h.map(q=>[q[0],-q[1]]),...h.slice(0,-1).reverse()],r=[0,1,2,3].map(i=>turn(one,a+i*H));return join?[sm(r.flat())]:r.map(x=>sm(x))};
+const PET=[[108,0],[108,30],[200,85],[260,112],[310,116],[360,98],[390,55],[400,0]];
+const petals=a=>[0,1,2,3].map(i=>{const h=PET.slice(1);return sm(turn([[108,-30],...h.map(q=>[q[0],-q[1]]),...h.slice(0,-1).reverse()],a+i*H))});
+const LONG=[[118,118],[118,118],[165,116],[218,109],[290,100],[340,88],[395,62],[425,32],[438,0]],CLOV=[[83,83],[83,83],[110,96],[150,90],[180,64],[194,32],[197,0]],ROUND=[[124,68],[200,90],[270,104],[320,98],[360,70],[382,34],[387,0]];
+const star=(r,a)=>[0,1,2,3].flatMap(i=>{const p=turn([[r,0]],a+i*H)[0],q=turn([[r,0]],a+(i+1)*H)[0],m=turn([[r*.3,0]],a+(i+.5)*H)[0];return[0,.12,.3,.5,.7,.88].map(t=>[0,1].map(k=>(1-t)**2*p[k]+2*t*(1-t)*m[k]+t*t*q[k]))});
+const WF=[[{p:petals(.56),c:2},{p:four(LONG,1.24,1),h:four(CLOV,1.3,1),c:1},{p:[star(114,1.3)],c:0}],
+[{p:petals(1.69),c:2},{p:four(ROUND,.82,1),h:[star(122,.79)],c:1},{p:[disc(139)],c:0},{p:four(CLOV.map(a=>[a[0]*.57,a[1]*.44]),1.46,1),c:1}]];
+/* candelabra: y = 860 - depth */
+const ARM=[[22,480],[45,505],[80,512],[108,535],[122,600],[140,665],[168,690],[190,680],[196,620],[190,410],[165,395],[172,372],[148,350],[146,290],[150,250],[150,250],[178,250],[178,250],[182,290],[182,290],[336,290],[336,290],[340,250],[340,250],[368,250],[368,250],[372,290],[366,350],[342,372],[350,395],[326,410],[306,560],[290,700],[262,760],[215,785],[165,770],[125,720],[100,650],[72,605],[45,600],[22,620]];
+const UPR={plate:[[280,0],[280,0],[268,24],[225,42],[140,48],[100,60],[78,83],[90,108],[88,128],[68,141],[90,175],[90,220],[65,272],[28,340],[20,400],[20,440]],slim:[[32,45],[32,45],[36,80],[50,98],[48,122],[32,138],[40,175],[40,220],[32,272],[22,340],[20,400],[20,440]]};
+const LOW={plate:[[20,660],[24,700],[62,750],[74,792],[64,815],[92,828],[180,846],[262,856],[266,860],[266,860]],slim:[[20,660],[22,700],[46,750],[54,792],[46,815],[58,832],[72,860],[72,860],[46,860],[46,860],[40,840],[20,836]]};
+const cand=k=>{const neg=([x,d])=>[-x,d],rot=ARM.map(([x,d])=>[-x,1110-d]);/* left arm is the right arm turned 180 degrees */
+ const pts=[...UPR[k],...ARM,...LOW[k],...LOW[k].map(neg).reverse(),...rot,...UPR[k].map(neg).reverse()];return sm(pts.map(([x,d])=>[x,860-d]))};
+const CPL=cand('plate'),CSL=cand('slim');
+const CUP=sm([[112,40],[112,40],[88,40],[88,40],[84,0],[84,0],[-84,0],[-84,0],[-88,40],[-88,40],[-112,40],[-112,40],[-110,0],[-82,-66],[-32,-98],[32,-98],[82,-66],[110,0]]);
+/* ---- drawing: every part is a flat panel; translucent panels multiply, so order does not matter ---- */
+const D=3600;
+const pj=(v,X,Yy,Z)=>{const a=Math.cos(v.yaw),b=Math.sin(v.yaw),x=X*a+Z*b,z=Z*a-X*b,c=Math.cos(v.pit),d=Math.sin(v.pit),y=Yy*c-z*d,q=D/(D-(Yy*d+z*c));return[v.x+x*q*v.s,v.y-y*q*v.s]};
+const to=(o,u,w,n)=>{const cb=Math.cos(o.b||0),sb=Math.sin(o.b||0),g=o.g||{x:0,z:0,a:0};let y=w*cb+n*sb,z=n*cb-w*sb,a=o.a||0;const p=o.pos||[0,0,0];let X=u*Math.cos(a)+z*Math.sin(a)+p[0],Z=z*Math.cos(a)-u*Math.sin(a)+p[2];a=g.a;return[X*Math.cos(a)+Z*Math.sin(a)+g.x,y+p[1],Z*Math.cos(a)-X*Math.sin(a)+g.z]};
+const ring=(c,q)=>{q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()};
+const area=q=>{let s=0;q.forEach((p,i)=>{const n=q[(i+1)%q.length];s+=p[0]*n[1]-n[0]*p[1]});return s};
+const quads=(c,A,B)=>A.forEach((p,i)=>{const j=(i+1)%A.length,q=[p,A[j],B[j],B[i]];ring(c,area(q)<0?q.reverse():q)});
+function slab(c,v,o){const R=[...o.p,...(o.h||[])],t=o.t??13,at=n=>R.map(r=>r.map(p=>pj(v,...to(o,p[0],p[1],n)))),F=at(t),B=at(0),e=EDGE[o.c];
+ c.save();c.globalAlpha=o.al??1;c.lineJoin='round';const sides=()=>{c.beginPath();F.forEach((f,i)=>quads(c,f,B[i]))},face=()=>{c.beginPath();F.forEach(f=>ring(c,f))};
+ if(o.solid){sides();c.fillStyle=c.strokeStyle=dark(o.c,.78);c.lineWidth=1;c.fill();c.stroke();face();c.fillStyle=o.c;c.fill('evenodd')}
+ else{c.globalCompositeOperation='multiply';face();c.fillStyle=o.c;c.fill('evenodd');sides();c.globalAlpha=(o.al??1)*.5;c.fillStyle=e;c.fill();c.globalCompositeOperation='source-over';c.globalAlpha=(o.al??1)*.9;face();c.strokeStyle=e;c.lineWidth=1.1*v.k;c.stroke()}c.restore()}
+/* light passing through a panel tints the floor */
+function tint(c,v,o,al=.5,fy=0){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=al;c.beginPath();[...o.p,...(o.h||[])].forEach(r=>ring(c,r.map(p=>{const[X,Yy,Z]=to(o,p[0],p[1],0),h=Math.max(0,Yy-fy);return pj(v,X+h*.42,fy,Z-h*.3)})));c.fillStyle=o.c;c.fill('evenodd');c.restore()}
+/* ---- products as parts: pos/a/b = assembled pose, f = place on the sheet, e = pull-apart direction ---- */
+const flower=(six,c)=>[{p:[VASE],pos:[0,0,0],a:0,f:[-340,130],e:[0,0,260],c:c[2]},{p:[VASE],pos:[0,0,0],a:H,f:[90,130],e:[330,0,0],c:c[2]},{p:[STEM],pos:[0,180,0],a:H,f:[440,300],e:[0,150,0],c:c[1]},{p:[six?HEAD6:HEAD4],pos:[0,six?940:935,0],a:0,f:[-190,790],e:[0,330,0],c:c[0]}];
+const candel=c=>[{p:[CPL],pos:[0,0,0],a:0,f:[-395,30],e:[0,0,330],c},{p:[CSL],pos:[0,0,0],a:-H,f:[395,30],e:[430,0,0],c},
+ {p:[CUP],pos:[259,570,0],a:H,f:[-560,1030],e:[0,110,330],c},{p:[disc(94)],pos:[259,572,0],a:0,b:H,f:[-240,1010],e:[0,230,330],c},{p:[CUP],pos:[0,570,259],a:0,f:[560,1030],e:[430,110,0],c},{p:[disc(94)],pos:[0,572,259],a:0,b:H,f:[240,1010],e:[430,230,0],c}];
+const SHEET=[[[-630,90],[590,90],[590,1130],[-630,1130]],[[-800,-20],[800,-20],[800,1140],[-800,1140]]];
+const apart=(ps,e,g)=>ps.map(o=>({...o,g,pos:o.pos.map((x,i)=>x+o.e[i]*e)}));
+const show=(c,v,ps,t=1)=>{if(t)ps.forEach(o=>tint(c,v,o,.42*t));ps.forEach(o=>slab(c,v,o))};
+/* ---- stages ---- */
+const live=new Map(),io=new IntersectionObserver(es=>es.forEach(e=>{const s=live.get(e.target);if(s)s.vis=e.isIntersecting}));
+function fit(cv){const k=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return[w,h,k]}
+function stage(id,yaw,pit,draw,lim=[.02,1.2],drag=true){const cv=$(id),s={vis:false,v:{x:0,y:0,s:1,yaw,pit},draw,cv,last:-9e9};live.set(cv,s);io.observe(cv);
+ if(drag){let on=null;cv.addEventListener('pointerdown',e=>{on=[e.clientX,e.clientY,s.v.yaw,s.v.pit];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!on)return;s.last=performance.now();s.v.yaw=on[2]+(e.clientX-on[0])/170;s.v.pit=cl(on[3]+(e.clientY-on[1])/200,...lim)});
+ for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{on=null})}return s}
+function paint(s,t){const[w,h,k]=fit(s.cv);if(!w||!h)return;const c=s.cv.getContext('2d');c.clearRect(0,0,w,h);s.v.k=k;s.draw(c,s.v,w,h,t)}
+const press=(b,x)=>{b.classList.toggle('on',x);b.setAttribute('aria-pressed',x)};
+const swatches=(el,f,i0)=>{const bs=COLS.map(([n,c],i)=>{const b=document.createElement('button');b.className='sw';b.style.setProperty('--c',c);b.setAttribute('aria-label',n);b.onclick=()=>{bs.forEach(x=>press(x,x==b));f(i)};press(b,i==i0);el.append(b);return b});return bs};
+/* home */
+$('wm').innerHTML=[...'CUTOUT'].map((l,i)=>`<i data-l="${l}" aria-hidden="true"${i==4?' class="up" style="--c:#2f8f45"':''}>${l}</i>`).join('');
+$('wm').onclick=e=>{const i=e.target.closest('i');if(i){i.classList.toggle('up');i.style.setProperty('--c',i.classList.contains('up')?['#2f8f45','#e0c800','#ee8a79'][Math.random()*3|0]:INK)}};
+let exT=0,exV=0,spin=0,set=0;const SETS=[[[Y,Y,Y],[P,G,Y],P],[[P,G,P],[Y,G,P],Y],[[G,Y,P],[P,P,G],G],[[Y,G,G],[G,P,Y],Y]];
+const s0=stage('c0',-.42,.16,(c,v,w,h,t)=>{const wide=w/v.k>820,S=SETS[set];v.s=(wide?Math.min(w*.6/1950,h/1650):Math.min(w/1960,h*.5/1400))*(1-.2*exV);v.x=wide?w*.67:w*.49;v.y=wide?h*.84:h*.475;
+ const hz=v.y-(wide?h*.2:h*.07);c.fillStyle='#fdeee9';c.fillRect(0,0,w,hz);c.fillStyle='#fbdcd3';c.fillRect(0,hz,w,h);
+ const g=(wide?26:16)*v.k;c.fillStyle='#f8cbbe';for(let y=g/2,j=0;y<hz-g*.4;y+=g*.87,j++)for(let x=(j%2)*g/2;x<w+g;x+=g){const r=g*.42*cl(1.05-Math.hypot(x-v.x,y-hz*.5)/(Math.max(w*.48,hz*.75)));if(r>.6){c.beginPath();c.arc(x,y,r,0,T2);c.fill()}}
+ const u={...v};if(!calm&&t-s0.last>1500)u.yaw+=Math.sin(t/2300)*.13;
+ const A=[...apart(flower(1,S[0]),exV,{x:-560,z:60,a:.15}),...apart(candel(S[2]),exV*.8,{x:20,z:-260,a:-.35}),...apart(flower(0,S[1]),exV,{x:590,z:80,a:.3})];
+ const K=[G,P,Y].map((k,i)=>({p:[turn(SPLASH,i*.5)],pos:[170,i*(15+exV*90),470],b:H,t:12,c:k}));K.forEach(o=>slab(c,u,o));show(c,u,A)},[.04,.9]);
+$('ex').onclick=()=>{exT=exT?0:1;press($('ex'),!!exT);$('ex').textContent=exT?'Put together':'Pull apart'};$('spin').onclick=()=>{spin+=T2};$('mix').onclick=()=>{set=(set+1)%SETS.length};
+/* concept */
+const ST=[['Flat sheet','One colour, one translucent sheet. It has a front and a back, but no volume yet.',.08],['Cut','All the parts are traced on the same sheet. Each line is also the edge of the product.',.38],['Piece and gap','The pieces come out and leave gaps of the same shape.',.6],['Slot together','The flat parts turn, cross and slot into each other. Now the object stands on its own.',1]];
+let ph=.6,phT=.6,prod=0;$('steps').innerHTML=ST.map(s=>`<button><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');
+const sb=[...$('steps').children],mark=()=>{const f=phT<.16?0:phT<.48?1:phT<.74?2:3;sb.forEach((b,i)=>press(b,i==f))};sb.forEach((b,i)=>b.onclick=()=>{phT=ST[i][2];$('ph').value=phT*100;mark()});$('ph').oninput=e=>{phT=e.target.value/100;mark()};mark();
+[0,1].forEach(i=>$('k'+i).onclick=()=>{prod=i;press($('k0'),!i);press($('k1'),!!i)});
+stage('c1',-.5,.14,(c,v,w,h)=>{const zm=ea((ph-.7)/.3);v.s=Math.min(w/(prod?mix(1780,1100,zm):1480),h/(prod?mix(1480,1120,zm):1480));v.x=w/2;v.y=h*.88;const ps=prod?candel(P):flower(1,[Y,Y,Y]),S=SHEET[prod],col=prod?P:Y,out=ph>.48,k=ea((ph-.68)/.3),lift=ea((ph-.48)/.14);
+ const sh={p:[S],h:out?ps.map(o=>o.p[0].map(q=>[q[0]+o.f[0],q[1]+o.f[1]])):[],pos:[-k*1500,0,0],c:col,al:1-k};if(k<1){tint(c,v,sh,.35*(1-k));slab(c,v,sh)}
+ if(out){const q=ps.map(o=>({...o,a:(o.a||0)*k,b:(o.b||0)*k,pos:[mix(o.f[0],o.pos[0],k),mix(o.f[1],o.pos[1],k),mix(lift*230,o.pos[2],k)]}));show(c,v,q,k)}
+ else{const f=cl((ph-.14)/.3);if(f>0)ps.forEach(o=>{const r=o.p[0],g=r.slice(0,Math.ceil(f*r.length)+1).map(a=>pj(v,a[0]+o.f[0],a[1]+o.f[1],14));if(f>=1)g.push(g[0]);c.beginPath();g.forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.strokeStyle=INK;c.lineWidth=2.6*v.k;c.lineJoin='round';c.stroke();if(f<1){const a=g[g.length-1];c.beginPath();c.arc(a[0],a[1],5*v.k,0,T2);c.fillStyle=INK;c.fill()}})}},[.02,.9]);
+/* you cut */
+const CC=[Y,G,P,Y,P,G];let cuts=[],cur=[],mode=0,lift=0,flat=1;const BX=[[-150,-150],[150,-150],[150,150],[-150,150]];
+const say=m=>$('msg').textContent=m,ui=()=>{$('more').disabled=!mode||cuts.length>5;$('undo').disabled=$('clr').disabled=!cuts.length;$('auto').disabled=cuts.length>5};
+const s2=stage('c2',0,0,(c,v,w,h)=>{v.s=Math.min(w,h)/mix(510,345,flat);v.x=w/2;v.y=h*(.5+.1*(1-flat));v.pit=mix(.95,H,flat);v.yaw=mix(-.45,0,flat);
+ const on=(p,y,k,h)=>({p:[p],h,pos:[0,y,0],b:H,t:6,c:k});
+ if(mode){const n=cuts.length,l=cuts[n-1];slab(c,v,on(BX,-45,l.c,[l.p]));cuts.forEach((k,i)=>slab(c,v,on(k.p,i==n-1?mix(-45,i*20,lift):i*20,k.c)))}
+ else if(cuts.length<6){slab(c,v,on(BX,0,CC[cuts.length]));c.setLineDash([7*v.k,7*v.k]);c.lineWidth=2*v.k;c.strokeStyle=INK;c.globalAlpha=.5;(cuts.length?cuts.map(k=>k.p):[scl(SPLASH,1.05)]).forEach(p=>{c.beginPath();ring(c,p.map(a=>pj(v,a[0],6,-a[1])));c.stroke()});c.setLineDash([]);c.globalAlpha=1;
+  if(cur.length>1){c.beginPath();cur.map(a=>pj(v,a[0],6,-a[1])).forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.strokeStyle=INK;c.lineWidth=4*v.k;c.lineJoin=c.lineCap='round';c.stroke()}}},[0,2],false);
+const even=(p,n)=>{const q=[...p,p[0]],L=[0];for(let i=1;i<q.length;i++)L[i]=L[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);const o=[];let j=1;for(let i=0;i<n;i++){const d=L[L.length-1]*i/n;while(j<L.length-1&&L[j]<d)j++;const f=(d-L[j-1])/((L[j]-L[j-1])||1);o.push([mix(q[j-1][0],q[j][0],f),mix(q[j-1][1],q[j][1],f)])}return o};
+const cut=p=>{let q=even(p,140);for(let k=0;k<3;k++)q=q.map((a,i)=>{const b=q[(i+139)%140],d=q[(i+1)%140];return[(a[0]*2+b[0]+d[0])/4,(a[1]*2+b[1]+d[1])/4]});cuts.push({p:q,c:CC[cuts.length]});mode=1;lift=0;ui();say(cuts.length>5?'Six layers done. This is your own CUTOUT piece.':'Layer '+cuts.length+' is out. Its gap stays in the sheet.')};
+{const cv=$('c2');let on=false;const at=e=>{const b=cv.getBoundingClientRect(),v=s2.v,z=D/(D-6);return[cl(((e.clientX-b.left-cv.clientLeft)*v.k-v.x)/v.s/z,-143,143),cl(-((e.clientY-b.top-cv.clientTop)*v.k-v.y)/v.s/z,-143,143)]};
+cv.addEventListener('pointerdown',e=>{if(mode||cuts.length>5||flat<.98)return;on=true;cur=[at(e)];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(on)cur.push(at(e))});
+cv.addEventListener('pointerup',()=>{if(!on)return;on=false;if(cur.length>6&&Math.abs(area(cur))/2>900)cut(cur);else say('Draw a slightly bigger, closed shape.');cur=[]});cv.addEventListener('pointercancel',()=>{on=false;cur=[]})}
+$('more').onclick=()=>{mode=0;ui();say('New sheet ready. The dashed lines are your earlier layers.')};
+$('auto').onclick=()=>{const n=cuts.length,k=1-n*.1;cut([()=>scl(HEAD6,.42*k),()=>scl(SPLASH,1.15*k),()=>scl(HEAD4,.58*k)][n%3]())};
+$('undo').onclick=()=>{cuts.pop();mode=cuts.length?1:0;lift=1;ui();say('')};$('clr').onclick=()=>{cuts=[];mode=0;ui();say('')};ui();
+/* standing flower */
+let six=0,fc=[2,1,0],fxT=0,fx=0;const setH=n=>{six=n;press($('h6'),!!n);press($('h4'),!n)};$('h6').onclick=()=>setH(1);$('h4').onclick=()=>setH(0);setH(0);
+[0,1,2].forEach(i=>swatches($('f'+i),k=>{fc[i]=k},fc[i]));$('fx').oninput=e=>{fxT=e.target.value/100};
+stage('c3',-.42,.16,(c,v,w,h)=>{v.s=Math.min(w/900,h/1420)*(1-.2*fx);v.x=w*.47;v.y=h*.91;show(c,v,apart(flower(six,fc.map(i=>COLS[i][1])),fx))},[.02,1]);
+/* candelabra */
+let ck=2,cxT=0,cx=0,litT=0,lit=0;swatches($('cc'),i=>{ck=i},2);$('cx').oninput=e=>{cxT=e.target.value/100};$('lit').onclick=()=>{litT=litT?0:1;press($('lit'),!!litT);$('lit').textContent=litT?'Blow them out':'Light the candles'};
+function candle(c,v,x,y,z,r,hh,a,t){y+=(1-a)*260;const up=disc(r).map(p=>pj(v,x+p[0],y+hh,z+p[1])),lo=disc(r).map(p=>pj(v,x+p[0],y,z+p[1]));c.save();c.globalAlpha=a;c.beginPath();quads(c,lo,up);ring(c,lo);c.fillStyle='#f3e3c0';c.strokeStyle='#f3e3c0';c.fill();c.stroke();c.beginPath();ring(c,up);c.fillStyle='#fff6df';c.fill();
+ const q=pj(v,x,y+hh,z),f=v.s*(1+(calm?0:.06*Math.sin(t/90+x)));c.fillStyle='#ffb52e';c.beginPath();c.moveTo(q[0],q[1]-104*f);c.bezierCurveTo(q[0]+40*f,q[1]-52*f,q[0]+28*f,q[1]-8*f,q[0],q[1]-8*f);c.bezierCurveTo(q[0]-28*f,q[1]-8*f,q[0]-40*f,q[1]-52*f,q[0],q[1]-104*f);c.fill();c.fillStyle='#fff3a8';c.beginPath();c.ellipse(q[0],q[1]-30*f,12*f,22*f,0,0,T2);c.fill();c.restore()}
+stage('c4',-.72,.2,(c,v,w,h,t)=>{const m=1+lit*.17;v.s=Math.min(w/1080,h/(1080*m))*(1-.3*cx);v.x=w/2;v.y=h*.86;if(lit>.01){const g=c.createRadialGradient(w/2,h*.4,0,w/2,h*.4,Math.max(w,h)*.6);g.addColorStop(0,'#ffe9a0');g.addColorStop(1,'#ffe9a000');c.globalAlpha=lit;c.fillStyle=g;c.fillRect(0,0,w,h);c.globalAlpha=1}
+ show(c,v,apart(candel(COLS[ck][1]),cx));const a=ea(lit)*(1-cl(cx*6));if(a>.01)[[259,578,0],[0,578,259]].sort((p,q)=>(q[0]*Math.sin(v.yaw)-q[2]*Math.cos(v.yaw))-(p[0]*Math.sin(v.yaw)-p[2]*Math.cos(v.yaw))).forEach(p=>candle(c,v,...p,58,150,a,t))},[.02,1.1]);
+/* wall */
+const dP=p=>'M'+p.map(a=>a[0].toFixed(0)+','+(-a[1]).toFixed(0)).join('L')+'Z',WP=[[Y,G,P],[P,Y,G],[G,P,Y],[Y,P,G]];
+const fsvg=(k,p,sh=1)=>'<svg viewBox="-445 -445 890 890" aria-hidden="true">'+[1,0].map(s=>s&&!sh?'':WF[k].map((l,i)=>`<path fill-rule="evenodd" data-o="${s?34+i*7:-i*5}" transform="translate(${s?34+i*7:-i*5} ${s?44+i*9:-i*6})" d="${[...l.p,...(l.h||[])].map(dP).join('')}" fill="${WP[p][l.c]}"${s?' opacity=".5"':` stroke="${EDGE[WP[p][l.c]]}" stroke-width="5"`}/>`).join('')).join('')+'</svg>';
+const room=$('room');let hk=0,sel=null,items=[];$('kinds').innerHTML=WF.map((_,i)=>`<button class="pick" aria-label="${['Star','Clover'][i]} flower">${fsvg(i,0,0)}</button>`).join('');
+const ks=[...$('kinds').children],setK=i=>{hk=i;ks.forEach((b,j)=>press(b,i==j))};ks.forEach((b,i)=>b.onclick=()=>setK(i));setK(0);
+const pick=o=>{sel=o;items.forEach(i=>i.el.classList.toggle('on',i==o));['wc','wp','wm2','wr','wd'].forEach(i=>$(i).disabled=!o)};
+const put=o=>{o.el.style.cssText=`left:${o.x}%;top:${o.y}%;--s:${o.s}px`;o.el.innerHTML=fsvg(o.k,o.p);o.el.firstChild.querySelectorAll('path').forEach(p=>p.setAttribute('transform',p.getAttribute('transform')+` rotate(${o.a})`))};
+const hang=(x,y,s,k,p,a=0)=>{const o={x,y,s,k,p,a,el:document.createElement('button')};o.el.setAttribute('aria-label','Wall flower, move it with the arrow keys');room.append(o.el);items.push(o);put(o);let on=null;const mv=()=>{o.el.style.left=o.x+'%';o.el.style.top=o.y+'%'};
+ o.el.onpointerdown=e=>{pick(o);const b=room.getBoundingClientRect();on=[e.clientX,e.clientY,o.x,o.y,b.width,b.height];o.el.setPointerCapture(e.pointerId)};
+ o.el.onpointermove=e=>{if(!on)return;o.x=cl(on[2]+(e.clientX-on[0])/on[4]*100,3,97);o.y=cl(on[3]+(e.clientY-on[1])/on[5]*100,5,78);mv()};
+ o.el.onpointerup=o.el.onpointercancel=()=>{on=null};o.el.onclick=e=>{e.stopPropagation();pick(o)};
+ o.el.onkeydown=e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(d){e.preventDefault();pick(o);o.x=cl(o.x+d[0],3,97);o.y=cl(o.y+d[1],5,78);mv()}};return o};
+room.onclick=e=>{const b=room.getBoundingClientRect();if(items.length<14)pick(hang((e.clientX-b.left)/b.width*100,Math.min((e.clientY-b.top)/b.height*100,72),innerWidth<600?130:180,hk,Math.random()*WP.length|0))};
+{const m=innerWidth<600;hang(m?33:36,m?28:31,m?205:300,0,0);hang(m?76:65,m?46:40,m?160:230,1,0);pick(hang(m?78:53,m?17:16,m?105:140,0,1,20))}
+const act=(i,f)=>$(i).onclick=()=>{if(sel){f(sel);put(sel);pick(sel)}};act('wc',o=>o.p=(o.p+1)%WP.length);act('wp',o=>o.s=Math.min(420,o.s*1.18));act('wm2',o=>o.s=Math.max(70,o.s/1.18));act('wr',o=>o.a=(o.a+15)%360);
+$('wd').onclick=()=>{if(sel){sel.el.remove();items=items.filter(i=>i!=sel);pick(items[items.length-1]||null)}};
+/* table */
+let use=0;const mv=[1,0,0],zs=[0,0,1],CO=[Y,G,P];const ch=swatches($('chips'),i=>{use=i;$('back').disabled=false},0);$('back').onclick=()=>{use=-1;ch.forEach(b=>press(b,false));$('back').disabled=true};
+stage('c5',.1,.72,(c,v,w,h)=>{v.s=Math.min(w/500,h/440);v.x=w/2;v.y=h*.6;const X=112,fl=(r,y,x=0,z=0)=>disc(r).map(p=>pj(v,x+p[0],y,z+p[1]));
+ c.beginPath();ring(c,fl(236,-12));c.fillStyle='#e9b3a5';c.fill();c.beginPath();ring(c,fl(236,0));c.fillStyle='#fff4f0';c.fill();
+ const mx=Math.max(...mv),un=1-mx;if(un>.02){c.globalAlpha=un;c.beginPath();ring(c,fl(46,1,X+4,6));ring(c,fl(37,1,X+4,6).reverse());[[7,62,20],[5,-52,40],[9,30,66],[4,-20,-62]].forEach(([r,x,y])=>ring(c,fl(r,1,X+x,y)));c.fillStyle='#a9cfe0';c.fill('evenodd');c.globalAlpha=1}
+ const L=CO.map((k,i)=>{const m=ea(mv[i]);return{p:[turn(SPLASH,i*.45*(1-m))],pos:[mix(-X,X,m),mix(zs[i]*12,0,m)+Math.sin(m*Math.PI)*110,0],b:H,t:8,c:k}});L.forEach(o=>tint(c,v,o,.4));L.sort((a,b)=>a.pos[1]-b.pos[1]).forEach(o=>slab(c,v,o));
+ const y=8*ea(mx)+1+Math.min(1,mv.reduce((s,m)=>s+Math.sin(ea(m)*Math.PI),0))*100,lo=fl(40,y,X),hi=fl(54,y+142,X),li=fl(49,y+88,X);
+ c.save();c.globalCompositeOperation='multiply';c.beginPath();quads(c,fl(39,y+5,X),li);ring(c,li);c.fillStyle='#ffc2b2cc';c.fill();c.restore();c.beginPath();quads(c,lo,hi);c.fillStyle='#ffffff55';c.fill();
+ c.strokeStyle='#8fb0a0';c.lineWidth=2*v.k;for(const r of[hi,lo,li]){c.beginPath();ring(c,r);c.stroke()}const ex=q=>[q.reduce((a,b)=>b[0]<a[0]?b:a),q.reduce((a,b)=>b[0]>a[0]?b:a)],[a,b]=[ex(hi),ex(lo)];[0,1].forEach(i=>{c.beginPath();c.moveTo(...a[i]);c.lineTo(...b[i]);c.stroke()})},[.35,1.2]);
+/* packaging */
+let op=.55,opT=.55;$('op').oninput=e=>{opT=e.target.value/100};const sq=h=>[[-h,-h],[h,-h],[h,h],[-h,h]];
+stage('c6',.5,.72,(c,v,w,h)=>{const t=ea(op);v.s=Math.min(w/470,h/470);v.x=w*.5;v.y=h*(.56+.15*op);const on=(p,y,t,k,h,x=0,z=0)=>({p,h,pos:[x,y,z],b:H,t,c:k,solid:1});
+ c.save();c.globalAlpha=.16;c.beginPath();ring(c,sq(140).map(p=>pj(v,p[0]+22,0,p[1]+22)));c.fillStyle=INK;c.fill();c.restore();
+ slab(c,v,on([sq(130)],0,5,W));slab(c,v,on([sq(130)],5,41,W,[sq(123)]));
+ WF[0].forEach((l,i)=>slab(c,v,{p:l.p.map(q=>scl(q,.262)),h:(l.h||[]).map(q=>scl(q,.262)),pos:[0,8+i*(9+t*24),0],b:H,t:5,c:[Y,G,P][l.c]}));
+ slab(c,v,on([sq(135)],48+t*150,12,'#2f8f45',[scl(HEAD4,.5)],-t*30,-t*130))},[.35,1.2]);
+const BT={bx:'The lid has a flower-shaped gap. With the box closed, the colours of the layers inside show through it.',bg:'The coaster set comes in a drawstring pouch. A splash-shaped window on the front shows the colour of the set.'};
+const spl=(k,x,y,a=0)=>dP(turn(SPLASH,a).map(p=>[p[0]*k+x,p[1]*k-y]));
+$('bag').innerHTML=`<ellipse cx="212" cy="396" rx="150" ry="16" fill="#c9b400"/><path d="M116 148Q200 120 284 148L274 180H126Z" fill="#1d6b34"/><circle cx="200" cy="298" r="76" fill="#17552a"/><g id="bi" style="isolation:isolate">${[[G,214,0],[P,205,.5],[Y,196,1]].map(([k,x,a])=>`<path style="mix-blend-mode:multiply" d="${spl(.66,x,250-a*10,a)}" fill="${k}" stroke="${EDGE[k]}" stroke-width="1.5"/>`).join('')}</g>
+<path fill-rule="evenodd" d="M116 150Q200 178 284 150Q270 186 300 220Q350 300 322 372Q316 394 290 394H110Q84 394 78 372Q50 300 100 220Q130 186 116 150Z ${spl(.58,200,300,.3)}" fill="#2f8f45"/><path d="M118 182Q200 214 282 182" fill="none" stroke="#fbd3c8" stroke-width="7" stroke-linecap="round"/><path d="M200 198q-44 20-46 62M200 198q40 18 48 54" fill="none" stroke="#fbd3c8" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="199" r="10" fill="#fbd3c8"/><path d="M128 158q6 14 0 26M160 167q4 12 0 24M240 167q-4 12 0 24M272 158q-6 14 0 26" stroke="#1d6b34" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const setP=k=>{for(const i of['bx','bg'])press($(i),i==k);$('pt').textContent=BT[k];$('c6').toggleAttribute('hidden',k!='bx');$('bag').toggleAttribute('hidden',k!='bg')};$('bx').onclick=()=>setP('bx');$('bg').onclick=()=>setP('bg');setP('bx');
+/* loop */
+let pt=0;const go=(a,b,d,k)=>calm?b:Math.abs(b-a)<.001?b:a+(b-a)*(1-Math.exp(-d*k));
+const loop=t=>{const d=Math.min(.05,(t-pt)/1000);pt=t;exV=go(exV,exT,d,5);ph=go(ph,phT,d,4);op=go(op,opT,d,8);fx=go(fx,fxT,d,8);cx=go(cx,cxT,d,8);lit=go(lit,litT,d,5);
+ if(spin>.002){const q=calm?spin:spin*(1-Math.exp(-d*2.2));spin-=q;s0.v.yaw+=q}
+ if(mode){lift=go(lift,1,d,4);flat=go(flat,0,d,4)}else flat=go(flat,1,d,7);
+ let n=0;CO.forEach((_,i)=>{const g=use==i?1:0,m=mv[i];mv[i]=calm?g:m<g?Math.min(1,m+d*1.5):Math.max(0,m-d*1.5)});[1,2,0].forEach(i=>{if(use!=i){zs[i]=go(zs[i],n,d,8);n++}});
+ if(!$('bag').hasAttribute('hidden'))$('bi').setAttribute('transform',`translate(0 ${40-ea(op)*190})`);
+ live.forEach(s=>{if(s.vis)paint(s,t)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+</script>
+</body></html>
