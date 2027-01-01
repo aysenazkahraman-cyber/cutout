@@ -1,0 +1,21 @@
+name: Import site
+on:
+  push:
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://cutoutproject.netlify.app/ -o index.html
+          python3 -c "import re;s=open('index.html',encoding='utf8').read();s=re.sub(r'<!-- This site is hosted on Netlify[\s\S]*?-->\n?','',s);s=re.sub(r'\n?<script async src=./\.netlify[\s\S]*?</script>\s*$','\n',s);open('index.html','w',encoding='utf8').write(s)"
+          echo "3b60c859ddca0735180a87bf8e22db243a8a51a919cead2283107e09c1369a01  index.html" | sha256sum -c
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .nojekyll
+          git commit -m "Add CUTOUT site"
+          git push
